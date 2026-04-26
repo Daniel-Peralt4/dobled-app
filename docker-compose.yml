@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: dobled-db
+    restart: always
+    environment:
+      POSTGRES_USER: dobled
+      POSTGRES_PASSWORD: dobled123
+      POSTGRES_DB: dobled_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
